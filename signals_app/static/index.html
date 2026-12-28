@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Signals</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <!-- Auth -->
+  <section id="auth-view" class="auth hidden">
+    <div class="card auth-card">
+      <h1>📈 Stock Signals</h1>
+      <p class="muted">Get alerted when SMA <span class="win-short">20</span> crosses SMA <span class="win-long">60</span>.</p>
+      <form id="auth-form">
+        <input id="auth-username" placeholder="Username" autocomplete="username" required minlength="3" />
+        <input id="auth-password" type="password" placeholder="Password" autocomplete="current-password" required minlength="6" />
+        <div class="row">
+          <button type="submit" data-mode="login" class="primary">Log in</button>
+          <button type="submit" data-mode="register">Register</button>
+        </div>
+        <p id="auth-error" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="brand">📈 Stock Signals <span class="badge">SMA <span class="win-short">20</span>/<span class="win-long">60</span></span></div>
+      <div class="row">
+        <span class="muted">Signed in as <b id="me"></b></span>
+        <button id="logout-btn" class="ghost">Log out</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>My subscriptions</h2>
+          <button id="check-btn" class="ghost" title="Re-check all now">⟳ Check now</button>
+        </div>
+        <form id="sub-form" class="row">
+          <input id="sub-ticker" placeholder="Ticker, e.g. AAPL, MSFT, BTC-USD" required maxlength="15" />
+          <button class="primary" type="submit">Subscribe</button>
+        </form>
+        <p id="sub-error" class="error"></p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Ticker</th><th>Price</th><th>SMA <span class="win-short">20</span></th><th>SMA <span class="win-long">60</span></th>
+              <th>Trend</th><th>Last cross</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="subs-body"></tbody>
+        </table>
+        <p id="subs-empty" class="muted center hidden">No subscriptions yet — add a ticker above.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 id="chart-title">Chart</h2></div>
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        <p id="chart-empty" class="muted center">Select a subscription to see its chart.</p>
+      </div>
+
+      <div class="card span-2">
+        <div class="card-head">
+          <h2>Signal history</h2>
+          <button id="seen-all-btn" class="ghost">Mark all read</button>
+        </div>
+        <table class="table">
+          <thead><tr><th>When</th><th>Ticker</th><th>Signal</th><th>Price</th><th>SMA short</th><th>SMA long</th><th>Bar date</th></tr></thead>
+          <tbody id="signals-body"></tbody>
+        </table>
+        <p id="signals-empty" class="muted center hidden">No signals yet.</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- Popup -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="card modal-card">
+      <h2>🔔 New crossover signal</h2>
+      <div id="modal-list"></div>
+      <div class="row end"><button id="modal-ok" class="primary">Got it</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>

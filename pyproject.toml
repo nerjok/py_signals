@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signals-app"
+version = "0.1.0"
+description = "Web app that watches subscribed stocks and alerts users on SMA 20/60 crossovers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.110",
+    "uvicorn[standard]>=0.29",
+    "sqlalchemy>=2.0",
+    "yfinance>=0.2.40",
+    "itsdangerous>=2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+signals-app = "signals_app.__main__:main"
+
+[tool.fastapi]
+entrypoint = "signals_app.main:app"
+
+[tool.setuptools.packages.find]
+include = ["signals_app*"]
+
+[tool.setuptools.package-data]
+signals_app = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

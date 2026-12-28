@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      CHECK_INTERVAL_SECONDS: "900"
+    volumes:
+      - signals-data:/data
+    restart: unless-stopped
+
+volumes:
+  signals-data:
